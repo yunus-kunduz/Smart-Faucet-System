@@ -65,7 +65,7 @@ The following diagram shows how to connect all components to the Arduino Nano. P
 
 1. **Arduino IDE Setup:** Download and install the [Arduino IDE](https://www.arduino.cc/en/software).
 2. **Library Installation:** The `Servo.h` library comes pre-installed with the Arduino IDE.
-3. **Copy the Code:** Copy the contents of the `Smart_Faucet_System.ino` file from this repository.
+3. **Copy the Code:** Copy the contents of the `otomatik_musluk_projesi.ino` file from this repository.
 4. **Paste & Verify:** Open Arduino IDE, create a new sketch, and paste the code.
 5. **Board Selection:**
     * Select `Tools > Board > Arduino Nano`.

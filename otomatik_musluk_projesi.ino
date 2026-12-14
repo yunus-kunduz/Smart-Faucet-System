@@ -56,7 +56,11 @@ long mesafeOlc() {
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
-  long sure = pulseIn(echoPin, HIGH);
+  // 30 ms timeout: sensör yoksa 1 saniye bloklamayı önler.
+  long sure = pulseIn(echoPin, HIGH, 30000UL);
+  if (sure == 0) {
+    return 0;
+  }
   return sure * 0.034 / 2;
 }
 
@@ -73,6 +77,8 @@ void muslukKapat() {
   muslukAcikmi = false;
   digitalWrite(yesilLed, LOW);
   digitalWrite(kirmiziLed, HIGH);
-  // Kapanırken kısa bip
+  // Kapanırken iki kısa bip
+  digitalWrite(buzzerPin, HIGH); delay(50); digitalWrite(buzzerPin, LOW);
+  delay(100);
   digitalWrite(buzzerPin, HIGH); delay(50); digitalWrite(buzzerPin, LOW);
 }
